@@ -1,10 +1,10 @@
-﻿"""plot_results.py — 把扫参/对比的 CSV 画成申报书可直接用的图
+"""plot_results.py — 把扫参/对比的 CSV 画成申报书可直接用的图
 
 用法：
   python plot_results.py            # 同时画两张（文件存在才画）
   产物：
   - fig_tau_curve.png      τ 扫参权衡曲线（双 y 轴：时延 + 上云比例）
-  - fig_model_compare.png  多模型对比柱状图（mAP50 / Recall / 推理时延）
+  - fig_model_compare.png  多模型五联图（mAP50 / Recall / crazing召回 / 体积 / 时延）
 
 依赖：pip install matplotlib pandas（环境里应该都有）
 中文显示：Windows 自动用微软雅黑，无需额外配置
@@ -64,34 +64,69 @@ def plot_tau(csv_path="results/tau_summary.csv", out="figures/fig_tau_curve.png"
     print(f"[完成] {out}")
 
 
-def plot_compare(csv_path="results/compare_summary.csv", out="figures/fig_model_compare.png"):
+def plot_compare(csv_path="results/compare_summary.csv",
+                 out="figures/fig_model_compare.png",
+                 selected="v10n"):
+    """五联图：mAP50 / Recall / crazing 召回 / 体积 / 推理时延。
+    统一高亮选定的模型；在 Recall 与 crazing 召回两格中额外强调（红框+红字）。"""
     if not Path(csv_path).exists():
         print(f"[跳过] {csv_path} 不存在（先跑 model_compare_v2.py）")
         return
-    df = pd.read_csv(csv_path)
-    df = df.sort_values("mAP50", ascending=False)
+    df = pd.read_csv(csv_path).sort_values("mAP50", ascending=False).reset_index(drop=True)
 
-    fig, axes = plt.subplots(1, 3, figsize=(14, 4.5))
+    # 容错匹配：CSV 里写的是 v10n，允许传 "v10n" 或 "YOLOv10n"
+    models = df["model"].astype(str).tolist()
+    sel_name = selected if selected in models else None
+    if sel_name is None:
+        for m in models:
+            if str(m).lower() in str(selected).lower():
+                sel_name = m
+                break
+    if sel_name is None:
+        print(f"[警告] CSV 中找不到模型「{selected}」，将不画高亮")
+        print(f"       CSV 里可选：{models}")
+
+    # (列名, 标题, 颜色, 数值格式, 是否重点强调)
     items = [
-        ("mAP50", "mAP@0.5", "#1565C0", True),
-        ("Recall", "Recall（查全率）", "#00897B", True),
-        ("infer_ms_per_img", "CPU 推理时延 (ms/张)", "#EF6C00", False),
+        ("mAP50",            "mAP@0.5",                  "#1565C0", "{:.4f}", False),
+        ("Recall",           "Recall（整体查全率）",       "#00897B", "{:.4f}", True),
+        ("R_crazing",        "crazing 召回（短板类）",     "#7B1FA2", "{:.4f}", True),
+        ("size_mb",          "模型体积 (MB) ↓越小越好",    "#F9A825", "{:.2f}", True),
+        ("infer_ms_per_img", "CPU 推理时延 (ms/张) ↓",     "#EF6C00", "{:.1f}", False),
     ]
-    for ax, (col, label, color, higher_better) in zip(axes, items):
-        vals = df[col].to_numpy()
-        best_pos = int(vals.argmax()) if higher_better else int(vals.argmin())
-        bars = ax.bar(df["model"], vals, color=color, alpha=0.85)
-        bars[best_pos].set_edgecolor("red")
-        bars[best_pos].set_linewidth(2)
-        for bar, v in zip(bars, df[col]):
-            ax.text(bar.get_x() + bar.get_width() / 2, v, f"{v:g}",
-                    ha="center", va="bottom", fontsize=8)
-        ax.set_title(label, fontsize=12)
-        ax.grid(axis="y", alpha=0.3)
-        ax.tick_params(axis="x", rotation=20)
+    items = [it for it in items if it[0] in df.columns]
 
-    fig.suptitle("多模型对比（NEU-DET 测试集，红框为最优）", fontsize=13)
-    fig.tight_layout()
+    # 布局：上排 3 格（精度类），下排 2 格加宽（代价类）
+    fig = plt.figure(figsize=(15, 8))
+    gs = fig.add_gridspec(2, 6, hspace=0.45, wspace=0.55)
+    slots = [gs[0, 0:2], gs[0, 2:4], gs[0, 4:6], gs[1, 0:3], gs[1, 3:6]]
+    axes = [fig.add_subplot(s) for s in slots]
+
+    for ax, (col, label, color, fmt, emphasize) in zip(axes, items):
+        vals = df[col].to_numpy()
+        bars = ax.bar(models, vals, color=color, alpha=0.85)
+        for i, (bar, v) in enumerate(zip(bars, vals)):
+            is_sel = (models[i] == sel_name)
+            if is_sel:
+                bar.set_edgecolor("#D32F2F")
+                bar.set_linewidth(2.5)
+            ax.text(bar.get_x() + bar.get_width() / 2, v, fmt.format(v),
+                    ha="center", va="bottom", fontsize=8,
+                    fontweight="bold" if (is_sel and emphasize) else "normal",
+                    color="#D32F2F" if (is_sel and emphasize) else "black")
+        ax.set_title(label, fontsize=11.5)
+        ax.grid(axis="y", alpha=0.3)
+        ax.tick_params(axis="x", rotation=25, labelsize=9)
+        ax.set_ylim(0, float(vals.max()) * 1.18)
+        # 横轴标签里把选中模型标红
+        for tick in ax.get_xticklabels():
+            if tick.get_text() == sel_name:
+                tick.set_color("#D32F2F")
+                tick.set_fontweight("bold")
+
+    fig.suptitle("多模型对比（NEU-DET 验证集 360 张；红框为最终选定的边缘模型）",
+                 fontsize=13)
+    fig.subplots_adjust(top=0.88, bottom=0.08, left=0.05, right=0.98)
     fig.savefig(out, dpi=200)
     print(f"[完成] {out}")
 
