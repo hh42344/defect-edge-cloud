@@ -1,0 +1,13 @@
+﻿feature,coef
+conf,0.7965
+area_ratio,0.4677
+aspect,-0.4014
+cls_pitted_surface,-0.2111
+img_max,-0.1174
+cls_scratches,0.0953
+cls_crazing,0.0542
+n_same,-0.0447
+cls_rolled-in_scale,0.0432
+n_boxes,-0.0429
+cls_inclusion,-0.0341
+cls_patches,-0.0175

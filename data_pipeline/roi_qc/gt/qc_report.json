@@ -1,0 +1,42 @@
+{
+  "total": 6570,
+  "out_size": [
+    224,
+    224
+  ],
+  "wrong_size": 0,
+  "blank_or_flat": 6,
+  "blank_files": [
+    "gt\\train\\roi\\patches_161_bg1_background.jpg",
+    "gt\\train\\roi\\patches_167_bg1_background.jpg",
+    "gt\\train\\roi\\patches_50_bg0_background.jpg",
+    "gt\\train\\roi\\pitted_surface_172_bg1_background.jpg",
+    "gt\\val\\roi\\pitted_surface_209_bg0_background.jpg",
+    "gt\\val\\roi\\pitted_surface_209_bg1_background.jpg"
+  ],
+  "duplicate_groups": 3,
+  "duplicate_examples": [
+    [
+      "gt\\train\\roi\\crazing_120_d2_crazing.jpg",
+      "gt\\train\\roi\\crazing_120_d3_crazing.jpg"
+    ],
+    [
+      "gt\\train\\roi\\inclusion_62_d4_inclusion.jpg",
+      "gt\\train\\roi\\inclusion_62_d6_inclusion.jpg"
+    ],
+    [
+      "gt\\train\\roi\\patches_198_d1_patches.jpg",
+      "gt\\train\\roi\\patches_198_d2_patches.jpg"
+    ]
+  ],
+  "class_distribution": {
+    "crazing": 689,
+    "inclusion": 1011,
+    "background": 2381,
+    "patches": 881,
+    "pitted_surface": 432,
+    "rolled-in_scale": 628,
+    "scratches": 548
+  },
+  "status": "CHECK"
+}

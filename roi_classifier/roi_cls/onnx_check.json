@@ -1,0 +1,7 @@
+{
+  "images": 1524,
+  "max_absolute_logit_error": 6.431341171264648e-05,
+  "different_predictions": 0,
+  "validation_confusion_matrix_reproduced": true,
+  "opset": 12
+}

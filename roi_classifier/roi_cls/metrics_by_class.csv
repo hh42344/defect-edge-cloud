@@ -1,0 +1,8 @@
+﻿class,support,recall,precision
+background,686,0.9402,0.9817
+crazing,140,0.9643,0.8766
+inclusion,219,0.9589,0.9589
+patches,149,0.9866,0.9866
+pitted_surface,76,0.9868,0.9615
+rolled-in_scale,132,1.0,0.9362
+scratches,122,0.9918,0.9603

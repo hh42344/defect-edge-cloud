@@ -1,14 +1,16 @@
 # ============================================================
-# 只跟踪「人写的、小的、能复现的」
+# 只跟踪：代码、文档、结果表、图、报告
+# 不跟踪：环境、权重、原始图片、大体积数据集、缓存、运行产物
 # ============================================================
 
-docs/
-
-# ---------- 运行环境（1.2GB，绝不入库）----------
+# ---------- Python 环境与缓存 ----------
 .conda_env/
+.venv/
 **/__pycache__/
 *.py[cod]
 .ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
 
 # ---------- 模型权重与导出（走网盘）----------
 *.pt
@@ -16,25 +18,35 @@ docs/
 *.onnx
 *.engine
 *.mlpackage
+
+# ---------- 原始图片与生成数据集（走网盘）----------
+images/
+**/dataset_cls_v2/
+archive/dataset_cls_v1/
 runs/
 
-# ---------- 数据集原图 ----------
-images/
-
-# ---------- 生成物（能重跑出来）----------
+# ---------- 中间缓存 / 日志 / 备份 ----------
+results/cache/
 cache*.json
 *.cache
 *.log
 *.bak
+*.orig
 
-# ---------- 编辑器 ----------
+# ---------- 编辑器 / 系统 / 临时文件 ----------
 .vscode/
 .idea/
+Thumbs.db
+.DS_Store
+~$*
 
-# ---------- 别人的代码 ----------
+# ---------- 历史遗留：只作参考，不参与当前流程 ----------
 新建文件夹/
+archive/amdqn_ref/
+archive/other_v1/
 
-# ---------- 保留（不要加规则排除它们）----------
-# tools/  docs/  labels/  results/*.csv  figures/  other/
-# README.md  .gitignore  neu_det.yaml  test_images/
-# models/**/results.csv  models/**/args.yaml
+# ---------- 说明 ----------
+# 保留：tools/、data_pipeline/*.py、roi_classifier/（无权重部分）、
+#       docs/、report/、figures/、results/*.csv、labels/、test_images/
+#       neu_det.yaml、README.md、app.py
+# dataset_cls_v2 是 7528 张 224×224 的 ROI，只在网盘同步，不进 Git。
