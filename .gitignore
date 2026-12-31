@@ -1,5 +1,6 @@
 # ============================================================
-# 只跟踪「人写的、小的、能复现的」
+# 只跟踪：代码、文档、结果表、图
+# 不跟踪：环境、权重、原始图片、大体积数据集、缓存、运行产物
 # ============================================================
 
 # ---------- Python 环境与缓存 ----------
@@ -44,8 +45,11 @@ Thumbs.db
 archive/amdqn_ref/
 archive/other_v1/
 
+# ---------- 挑战杯材料：只留本机，不上传 ----------
+report/
+
 # ---------- 说明 ----------
 # 保留：tools/、data_pipeline/*.py、roi_classifier/（无权重部分）、
-#       docs/、report/、figures/、results/*.csv、labels/、test_images/
+#       docs/、figures/、results/*.csv、labels/、test_images/
 #       neu_det.yaml、README.md、app.py
 # dataset_cls_v2 是 7528 张 224×224 的 ROI，只在网盘同步，不进 Git。

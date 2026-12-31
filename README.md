@@ -30,9 +30,7 @@ defect-edge-cloud/
 ├── test_images/               19 张手动测试图
 ├── results/                   结果表 CSV；results/cache/ 为中间缓存（不进 Git）
 ├── figures/                   10 张图
-├── docs/                      术语表、分工计划、路由基线实验、交接文档
-<<<<<<< HEAD
-=======
+├── docs/                      交接_ResNet分类器训练.md、实验_路由基线.md（原术语表/分工计划已在 daf3924 删除）
 ├── archive/                   旧版数据集与改代码前备份
 │   ├── dataset_cls_v1/        旧版分类数据集（硬拉伸、BG=2）已废弃
 │   └── backups/               改代码前的 *.orig
@@ -85,9 +83,7 @@ images/ + labels/
 | 数据级 | ⚠ 只有规范 | `crop_by_box`（外扩 1.15、letterbox、224）；没做真实带宽/HTTP |
 | 系统联调 | ❌ 未开始 | 没有 `cloud_service.py`、HTTP 客户端、五段时延、360 张端到端结果 |
 | 演示 | ⚠ 占位 | `app.py` 云端仍是 `conf>=0.3` 的占位规则，没有真分类器/预算 k/计时，且还在 `images/train` |
-<<<<<<< HEAD
 | 文档 | ✅ | 大创申报书文本多轮修改；挑战杯材料只在各人本机，不进 Git |
-=======
 
 **关键未完成项（按优先级）**：
 
@@ -125,11 +121,7 @@ images/ + labels/
 ```
 
 - 单张推理：`roi_classifier\tools\infer_roi.py <图片> [--box cx cy w h]`
-<<<<<<< HEAD
 - 文档生成：`tools\make_report.py`、`tools\fill_cup_form.py` 需要 **python-docx**（系统 Python，不是 `.conda_env`）；输出到 `report/`，该目录已被 `.gitignore` 排除。
-=======
-- 文档生成：`tools\make_report.py`、`tools\fill_cup_form.py` 需要 **python-docx**（系统 Python，不是 `.conda_env`）。
->>>>>>> cbb63b269c19eeee9795310fe36dae7d9899123c
   `fill_cup_form.py` 依赖 12/7 的旧模板，现模板已改，**运行会报错**，仅作参考。
 
 ---
@@ -175,15 +167,9 @@ images/ + labels/
 
 ## 7. Git 约定
 
-<<<<<<< HEAD
 **进 Git**：`tools/`、`data_pipeline/*.py`、`roi_classifier/`（不含权重）、`docs/`、`results/*.csv`、`figures/`、`labels/`、`test_images/`、`neu_det.yaml`、`app.py`、`README.md`。
 
 **不进 Git（`.gitignore`）**：`.conda_env/`、`*.pt / *.pth / *.onnx`、`images/`、`**/dataset_cls_v2/`、`archive/dataset_cls_v1/`、`runs/`、`results/cache/`、`cache*.json`、`*.log`、`*.bak`、`*.orig`、`__pycache__/`、`新建文件夹/`、`report/`（挑战杯材料）。
-=======
-**进 Git**：`tools/`、`data_pipeline/*.py`、`roi_classifier/`（不含权重）、`docs/`、`results/*.csv`、`figures/`、`report/`、`labels/`、`test_images/`、`neu_det.yaml`、`app.py`、`README.md`。
-
-**不进 Git（`.gitignore`）**：`.conda_env/`、`*.pt / *.pth / *.onnx`、`images/`、`**/dataset_cls_v2/`、`archive/dataset_cls_v1/`、`runs/`、`results/cache/`、`cache*.json`、`*.log`、`*.bak`、`*.orig`、`__pycache__/`、`新建文件夹/`。
->>>>>>> cbb63b269c19eeee9795310fe36dae7d9899123c
 
 大文件走网盘；脚本跑出的 CSV / 图 / 文档可以直接提交。
 
@@ -194,8 +180,4 @@ images/ + labels/
 - `archive/dataset_cls_v1/`：旧版分类数据集（6570 张，**硬拉伸**、BG=2、expand=1.0）—— **已被 `data_pipeline/dataset_cls_v2/` 取代**。
 - `archive/backups/`：`build_dataset.py` / `crop_utils.py` / `roi_qc.py` 修改前备份（`.orig`）。
 - `other/`：v1 早期探索（已弃用）；`新建文件夹/`：9–10 月旧 DQN 路由实验（仅参考）。
-<<<<<<< HEAD
 - 挑战杯材料（作品封面、研制报告、申报书、汇总表、查重报告）只保存在本机，不进 Git。
-=======
-- `report/final_submission/`：2026-12-09 提交的挑战杯最终材料快照（作品封面、研制报告、申报书、汇总表、查重报告）；`report/挑战杯_研制报告.docx` 是脚本可再生版本。
->>>>>>> cbb63b269c19eeee9795310fe36dae7d9899123c
